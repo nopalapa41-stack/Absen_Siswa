@@ -1,10 +1,9 @@
 <?php
 
-use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\ClassSessionController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\PasscodeLogController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StudentController;
@@ -17,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', [CheckInController::class, 'create'])->name('check-in.create');
-Route::post('/check-in', [CheckInController::class, 'store'])->name('check-in.store');
+Route::post('/check-in', [CheckInController::class, 'store'])->middleware('throttle:10,1')->name('check-in.store');
 Route::get('/check-in/students', [CheckInController::class, 'searchStudents'])->name('check-in.students');
 
 /*
@@ -48,13 +47,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/data-master/staff', [TeacherController::class, 'store'])->name('staff.store');
         Route::delete('/data-master/staff/{user}', [TeacherController::class, 'destroy'])->name('staff.destroy');
 
-        Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
-        Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
-        Route::post('/departments/classes', [DepartmentController::class, 'storeClass'])->name('departments.classes.store');
-
         Route::get('/passcode-logs', [PasscodeLogController::class, 'index'])->name('passcode-logs.index');
 
-        Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+        Route::get('/leave-requests', [LeaveRequestController::class, 'index'])->name('leave-requests.index');
+        Route::post('/leave-requests', [LeaveRequestController::class, 'store'])->name('leave-requests.store');
+        Route::patch('/leave-requests/{leaveRequest}/approve', [LeaveRequestController::class, 'approve'])->name('leave-requests.approve');
+        Route::patch('/leave-requests/{leaveRequest}/reject', [LeaveRequestController::class, 'reject'])->name('leave-requests.reject');
 
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');

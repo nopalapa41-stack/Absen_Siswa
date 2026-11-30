@@ -94,7 +94,7 @@
                 </div>
                 <p class="text-3xl font-extrabold text-rose-600 mt-3 tracking-tight">{{ number_format($stats['alpa']) }}</p>
                 <p class="text-xs text-slate-500 mt-1.5">
-                    <span class="font-semibold text-rose-600">{{ $stats['pending_leaves'] }}</span> Pengajuan izin pending
+                    <a href="{{ route('leave-requests.index', ['status' => 'pending']) }}" class="font-semibold text-rose-600 hover:underline">{{ $stats['pending_leaves'] }}</a> Pengajuan izin pending
                 </p>
             </div>
         </div>

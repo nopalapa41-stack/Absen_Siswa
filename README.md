@@ -3,6 +3,8 @@
 Laravel 13 + Blade + Tailwind CSS v4 + MySQL. Dibangun berdasarkan desain Google Stitch
 (sistem presensi sekolah berbasis passcode kelas 4-digit).
 
+Dokumentasi onboarding tim, struktur modul, ERD, UML, user flow, dan workflow tersedia di [docs/README.md](docs/README.md) dan [docs/passhadir-erd-uml-userflow.md](docs/passhadir-erd-uml-userflow.md).
+
 ---
 
 ## 1. Analisis UI/UX & Fitur
